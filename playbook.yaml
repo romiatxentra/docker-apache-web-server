@@ -1,0 +1,21 @@
+- name: Setup Apache Web Server
+  hosts: myhosts
+  become: yes
+
+  tasks:
+    - name: Update apt packages
+      apt:
+        update_cache: yes
+
+    - name: Install Apache
+      apt:
+        name: apache2
+        state: present
+
+    - name: Start Apache service
+      command: service apache2 start
+
+    - name: Create simple index page
+      copy:
+        content: "<h1>Hello from Ansible Apache Server</h1>"
+        dest: /var/www/html/index.html
